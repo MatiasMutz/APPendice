@@ -8,6 +8,7 @@ La lógica de predicción vive en predictor.py; acá solo está la interfaz.
 from __future__ import annotations
 
 import math
+from pathlib import Path
 
 import plotly.graph_objects as go
 import streamlit as st
@@ -17,7 +18,7 @@ import predictor as P
 
 st.set_page_config(
     page_title="APPendice · Apoyo a la decisión clínica",
-    page_icon=":material/stethoscope:",
+    page_icon=str(Path(__file__).parent / "assets" / "logo.png"),
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -115,17 +116,12 @@ def _icon(kind: str) -> str:
 
 
 HEADER_SVG = f"""
-<svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Intestino grueso con el apéndice resaltado">
+<svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Cruz médica con un corazón">
   <circle cx="32" cy="32" r="31" fill="#E3F1F2"/>
-  <g transform="translate(5 -3)">
-    <path d="M21 43V22a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v19c0 4-2.5 7-7 8" fill="none" stroke="{PRIMARY}"
-          stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="21.5" cy="43.5" r="4.6" fill="{PRIMARY}"/>
-    <path d="M20 47.5c-.2 3.6-1.6 6.2-4.4 7-1.9.5-3-.5-2.7-1.9" fill="none" stroke="{RISK_HIGH}"
-          stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M11.5 48.5l-2-1.2M11 53H8.6M14.5 45.2l-1-1.8" stroke="{RISK_HIGH}" stroke-width="1.7"
-          stroke-linecap="round"/>
-  </g>
+  <path d="M26 12h12a2 2 0 0 1 2 2v12h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H40v10a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2V42H12
+           a2 2 0 0 1-2-2V28a2 2 0 0 1 2-2h12V14a2 2 0 0 1 2-2z" fill="{PRIMARY}"/>
+  <path transform="translate(32 34) scale(1.35)" fill="#fff"
+        d="M0 -2.2C-1.2 -4.4 -5 -4 -5 -1.1C-5 1.6 -2.2 3.4 0 5C2.2 3.4 5 1.6 5 -1.1C5 -4 1.2 -4.4 0 -2.2Z"/>
 </svg>
 """
 
