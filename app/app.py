@@ -446,8 +446,9 @@ def render_results(bundle, card):
                         f'está a menos de {P.UNCERTAINTY_MARGIN * 100:.0f} puntos del umbral y debe interpretarse '
                         'con especial cautela. En el análisis de errores, un tercio de los errores del modelo '
                         'estaban en esta zona.</div></div>', unsafe_allow_html=True)
+        where = "test" if card["origen_metricas"].get("es_test", False) else "validación"
         st.markdown(f'<div class="context-line">Umbral del modelo: {mc["umbral"] * 100:.0f}%. Con este umbral, en '
-                    f'validación el modelo detectó el {mc["sensibilidad"] * 100:.0f}% de los pacientes que '
+                    f'{where} el modelo detectó el {mc["sensibilidad"] * 100:.0f}% de los pacientes que '
                     'terminaron operados.</div>', unsafe_allow_html=True)
         if m == "A":
             st.info("Estimación sin ecografía. Si se realiza la ecografía, se recomienda recalcular con esos datos.",

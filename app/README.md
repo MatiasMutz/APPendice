@@ -127,6 +127,6 @@ verificación de `export_model.py` confirma que los coeficientes coinciden.
 
 ## Actualizar las métricas
 
-`model_card.json` tiene las métricas de validación en train (predicciones fuera del fold). Cuando se
-haga la evaluación final en test, actualizar los números y poner `"es_test": true` y una nueva
-`"descripcion"` en `origen_metricas`. La app los toma de ahí.
+`model_card.json` tiene las métricas de la evaluación final en test (sección 9 del notebook, 156
+pacientes). La comparación con el score de Alvarado sigue siendo sobre train, porque el notebook no la
+calcula en test. La app toma todo de ahí.

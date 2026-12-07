@@ -1,31 +1,32 @@
 {
-  "_instrucciones": "Métricas que muestra la app. Editar estos números cuando se haga la evaluación final en test (y cambiar 'origen_metricas').",
+  "_instrucciones": "Métricas que muestra la app. Las de los modelos son de la evaluación final en test (sección 9 del notebook); la comparación con Alvarado es de train.",
   "origen_metricas": {
-    "tipo": "validacion_train_fuera_del_fold",
-    "descripcion": "Validación en train con predicciones fuera del fold (5 folds estratificados). Todavía no son métricas del conjunto de test.",
+    "tipo": "test",
+    "descripcion": "Evaluación final en el conjunto de test: 156 pacientes que los modelos no vieron durante el entrenamiento (59 operados y 97 no operados).",
     "n_pacientes_train": 624,
-    "es_test": false
+    "n_pacientes_test": 156,
+    "es_test": true
   },
   "modelos": {
     "A": {
       "nombre": "Modelo A · sin ecografía",
       "descripcion": "Datos demográficos, anamnesis, examen físico y laboratorio. 25 variables.",
       "n_variables": 25,
-      "auc": 0.876,
+      "auc": 0.880,
       "umbral": 0.26,
-      "sensibilidad": 0.866,
-      "especificidad": 0.720,
-      "vpn": 0.897
+      "sensibilidad": 0.847,
+      "especificidad": 0.711,
+      "vpn": 0.885
     },
     "B": {
       "nombre": "Modelo B · con ecografía",
       "descripcion": "Modelo A más los hallazgos del informe ecográfico. 41 variables.",
       "n_variables": 41,
-      "auc": 0.932,
+      "auc": 0.905,
       "umbral": 0.22,
-      "sensibilidad": 0.912,
-      "especificidad": 0.777,
-      "vpn": 0.935
+      "sensibilidad": 0.881,
+      "especificidad": 0.753,
+      "vpn": 0.912
     }
   },
   "comparacion_alvarado": {
