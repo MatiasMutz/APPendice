@@ -129,9 +129,30 @@ HEADER_SVG = f"""
 # ---------------------------------------------------------------------------
 # Datos
 # ---------------------------------------------------------------------------
-@st.cache_resource(show_spinner="Cargando el modelo…")
+def _export_bundle():
+    """Reproduce el modelo del notebook (descarga el Excel si hace falta) y guarda el bundle."""
+    import export_model
+    if export_model.main() != 0:
+        raise RuntimeError("El modelo reproducido no coincide con el del notebook. Revisá los logs de "
+                           "export_model.py.")
+    P.load_bundle.cache_clear()
+
+
+@st.cache_resource(show_spinner="Preparando el modelo. La primera vez tarda unos segundos…")
 def get_bundle():
-    return P.load_bundle()
+    """Carga el bundle. Si no existe, o se exportó con otra versión de scikit-learn, lo genera de nuevo
+    con export_model.py (mismo split, mismos hiperparámetros y mismas verificaciones contra el notebook)."""
+    import sklearn
+    import warnings
+    if not P.BUNDLE_PATH.exists():
+        _export_bundle()
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        bundle = P.load_bundle()
+    if bundle.get("sklearn_version") != sklearn.__version__:
+        _export_bundle()
+        bundle = P.load_bundle()
+    return bundle
 
 
 @st.cache_data
@@ -656,8 +677,8 @@ def main():
 
     try:
         bundle = get_bundle()
-    except FileNotFoundError as e:
-        st.error(str(e))
+    except Exception as e:  # noqa: BLE001
+        st.error(f"No se pudo preparar el modelo: {e}")
         st.stop()
     card = get_model_card()
     init_state()

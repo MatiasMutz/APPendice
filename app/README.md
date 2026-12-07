@@ -21,6 +21,9 @@ El test no se usa.
 ## Estructura
 
 ```
+streamlit_app.py         punto de entrada (Streamlit Cloud y uso local): ejecuta app/app.py
+requirements.txt         apunta a app/requirements.txt
+.streamlit/config.toml   tema visual
 app/
   app.py                 interfaz Streamlit
   predictor.py           lógica de predicción (sin Streamlit): formulario → fila cruda, predict, explain
@@ -29,13 +32,13 @@ app/
   model_card.json        métricas que muestra la app (editable)
   artifacts/             model_bundle.joblib (lo genera export_model.py)
   data/                  app_data.xlsx (se descarga solo)
-  .streamlit/config.toml tema visual
+  assets/                logo (SVG y PNG para el ícono de la pestaña)
   tests/test_predictor.py
 ```
 
 ## Paso a paso
 
-Todo se corre desde la carpeta `app/`. Requiere Python 3.11 o superior.
+Los pasos 1 a 4 se corren desde la carpeta `app/`. Requiere Python 3.11 o superior.
 
 1. Crear y activar un entorno virtual:
 
@@ -74,11 +77,25 @@ Todo se corre desde la carpeta `app/`. Requiere Python 3.11 o superior.
    pytest
    ```
 
-5. Lanzar la app:
+5. Lanzar la app **desde la raíz del repo** (así toma el tema de `.streamlit/config.toml`):
 
    ```bash
-   streamlit run app.py
+   cd ..
    ```
+
+   ```bash
+   streamlit run streamlit_app.py
+   ```
+
+   Si `artifacts/model_bundle.joblib` no existe, o se exportó con otra versión de scikit-learn, la app
+   corre `export_model.py` sola al arrancar (con las mismas verificaciones) antes de mostrarse.
+
+## Publicar en Streamlit Community Cloud
+
+En *Deploy an app*: repositorio `MatiasMutz/APPendice`, rama `main`, *Main file path*
+`streamlit_app.py`. En *Advanced settings* elegir **Python 3.12** (pandas 3 necesita 3.11 o más).
+El modelo no se sube al repo: la primera vez que arranca, la app descarga el Excel de Zenodo y
+reproduce el modelo (tarda unos segundos).
 
 ### Versión de scikit-learn
 
