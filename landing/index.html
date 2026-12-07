@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APPendice · Apoyo a la decisión quirúrgica en dolor abdominal pediátrico</title>
+  <meta name="description" content="APPendice estima la probabilidad de que un chico con dolor abdominal necesite cirugía, para operar a quien lo necesita y evitar cirugías innecesarias.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#inicio" class="brand" aria-label="APPendice, ir al inicio">
+      <img src="assets/logo.svg" alt="" width="40" height="40">
+      <span>APP<b>endice</b></span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Secciones">
+      <a href="#inicio">Inicio</a>
+      <a href="#modelos">Modelos</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#nosotros">Nosotros</a>
+    </nav>
+    <a href="#modelos" class="btn btn-primary nav-cta">Conocer los modelos</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Apoyo a la decisión quirúrgica · Dolor abdominal pediátrico</p>
+        <h1>Ni una cirugía de más.<br><span class="accent">Ni una apendicitis de menos.</span></h1>
+        <p class="lead">
+          APPendice estima, con los datos que ya se registran en la guardia, la probabilidad de que un chico
+          con dolor abdominal termine necesitando cirugía. Para que el equipo médico priorice a quien hay que
+          operar y le ahorre el quirófano a quien no lo necesita.
+        </p>
+        <ul class="pills">
+          <li>Dos modelos: con y sin ecografía</li>
+          <li>Explica cada resultado</li>
+          <li>Funciona con datos faltantes</li>
+        </ul>
+        <div class="hero-ctas">
+          <a href="#modelos" class="btn btn-primary">Ver los modelos <span aria-hidden="true">→</span></a>
+          <a href="#nosotros" class="btn btn-ghost">Conocer al equipo</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-label="Ejemplo de resultado de la app">
+        <div class="mock">
+          <div class="mock-top">
+            <span class="badge">Modelo B · con ecografía</span>
+            <span class="mock-tag">Caso real de entrenamiento</span>
+          </div>
+          <p class="mock-label">Probabilidad estimada de requerir cirugía</p>
+          <p class="mock-prob">98%</p>
+          <div class="riskbar" role="img" aria-label="Probabilidad de 98%, por encima del umbral de 22%">
+            <div class="riskbar-track">
+              <span class="band low" style="width:12%"></span>
+              <span class="band mid" style="width:20%"></span>
+              <span class="band high" style="width:68%"></span>
+            </div>
+            <span class="riskbar-thr" style="left:22%"><em>Umbral 22%</em></span>
+            <span class="riskbar-dot" style="left:98%"></span>
+          </div>
+          <div class="verdict high">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D65A47" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+            <div><b>Riesgo alto de requerir cirugía.</b> Se sugiere priorizar la evaluación por cirugía pediátrica.</div>
+          </div>
+          <p class="mock-sub">¿Qué factores influyeron?</p>
+          <ul class="factors">
+            <li><span class="f-name">Pared apendicular: alterada</span><span class="f-bar up" style="--w:100%"></span></li>
+            <li><span class="f-name">PCR: 108 mg/L</span><span class="f-bar up" style="--w:85%"></span></li>
+            <li><span class="f-name">Reacción periapendicular: sí</span><span class="f-bar up" style="--w:81%"></span></li>
+            <li><span class="f-name">Apendicolito: sí</span><span class="f-bar up" style="--w:81%"></span></li>
+            <li><span class="f-name">Defensa / peritonitis: no</span><span class="f-bar down" style="--w:52%"></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRANJA DE MÉTRICAS -->
+  <div class="strip" aria-label="Resultados destacados">
+    <div class="strip-inner">
+      <div><b>91 de cada 100</b><span>cirugías detectadas · modelo B</span></div>
+      <div><b>87 de cada 100</b><span>sin ecografía · modelo A</span></div>
+      <div><b>68% menos</b><span>falsas alarmas que el score de Alvarado</span></div>
+      <div><b>780</b><span>pacientes pediátricos en el estudio</span></div>
+    </div>
+  </div>
+
+  <!-- PROBLEMA -->
+  <section class="section" id="problema">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">El problema</p>
+        <h2>Decidir si operar a un chico con dolor abdominal no es fácil.</h2>
+        <p class="section-lead">Cada error tiene un costo, y los dos van en direcciones opuestas.</p>
+      </div>
+      <div class="cards-3">
+        <article class="card reveal">
+          <span class="card-icon coral" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+          </span>
+          <h3>Operar de más</h3>
+          <p>Una cirugía que no hacía falta: anestesia, quirófano e internación para un chico que se podía tratar sin operar.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon teal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg>
+          </span>
+          <h3>Operar de menos</h3>
+          <p>Un chico que necesitaba cirugía y se fue a observación. Lo que buscamos es que no se escape ninguno.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </span>
+          <h3>Los scores se quedan cortos</h3>
+          <p>Con el corte habitual (7 o más), el score de Alvarado detecta solo <b>2 de cada 3</b> pacientes que terminan operados.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELOS -->
+  <section class="section section-alt" id="modelos">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">El producto</p>
+        <h2>Dos modelos, uno para cada momento de la consulta.</h2>
+        <p class="section-lead">
+          La app elige el modelo según una sola pregunta: ¿ya se hizo la ecografía abdominal?
+          Si todavía no, usa el Modelo A. Cuando llega el informe, el Modelo B suma esos hallazgos.
+        </p>
+      </div>
+
+      <div class="models">
+        <article class="model reveal">
+          <div class="model-head">
+            <span class="model-num">Modelo A</span>
+            <span class="model-when">Al ingreso · sin ecografía</span>
+          </div>
+          <h3>Desde el primer contacto.</h3>
+          <p>
+            Usa lo que se tiene a mano apenas llega el paciente: datos del paciente, síntomas, examen físico y
+            análisis de sangre y orina. <b>25 variables.</b>
+          </p>
+          <ul class="model-stats">
+            <li><b>87 <small>de cada 100</small></b><span>pacientes que terminan operados quedan marcados como riesgo alto</span></li>
+            <li><b>72 <small>de cada 100</small></b><span>pacientes que no se operan quedan como riesgo bajo</span></li>
+            <li><b>90 <small>de cada 100</small></b><span>marcados como riesgo bajo efectivamente no se operaron</span></li>
+          </ul>
+          <p class="model-note">Lo que más pesa: la defensa abdominal / peritonitis, la PCR y los leucocitos.</p>
+          <dl class="model-tech">
+            <div><dt>Algoritmo</dt><dd>Regresión logística (L1)</dd></div>
+            <div><dt>Umbral</dt><dd>26%</dd></div>
+            <div><dt>AUC</dt><dd>0.876</dd></div>
+          </dl>
+        </article>
+
+        <article class="model model-featured reveal">
+          <div class="model-head">
+            <span class="model-num">Modelo B</span>
+            <span class="model-when">Después de la ecografía</span>
+          </div>
+          <h3>Con la ecografía, más preciso.</h3>
+          <p>
+            Suma al Modelo A los hallazgos del informe ecográfico: diámetro del apéndice, reacción
+            periapendicular, pared alterada, apendicolito, perforación y más. <b>41 variables.</b>
+          </p>
+          <ul class="model-stats">
+            <li><b>91 <small>de cada 100</small></b><span>pacientes que terminan operados quedan marcados como riesgo alto</span></li>
+            <li><b>78 <small>de cada 100</small></b><span>pacientes que no se operan quedan como riesgo bajo</span></li>
+            <li><b>94 <small>de cada 100</small></b><span>marcados como riesgo bajo efectivamente no se operaron</span></li>
+          </ul>
+          <p class="model-note">Suman con mucho peso el diámetro del apéndice y los hallazgos ecográficos; la enteritis baja el riesgo, porque sugiere otra causa para el dolor.</p>
+          <dl class="model-tech">
+            <div><dt>Algoritmo</dt><dd>Regresión logística (L2)</dd></div>
+            <div><dt>Umbral</dt><dd>22%</dd></div>
+            <div><dt>AUC</dt><dd>0.932</dd></div>
+          </dl>
+        </article>
+      </div>
+      <p class="fineprint reveal">
+        Métricas de validación cruzada (5 folds estratificados) sobre los 624 pacientes de entrenamiento.
+        Los umbrales se eligieron priorizando no dejar pasar cirugías.
+      </p>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section class="section" id="como-funciona">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Cómo funciona</p>
+        <h2>Del formulario a una recomendación clara, en segundos.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-n">1</span>
+          <h3>¿Hubo ecografía?</h3>
+          <p>Una sola pregunta define qué modelo se usa: el A al ingreso o el B con el informe ecográfico.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-n">2</span>
+          <h3>Cargá lo que tengas</h3>
+          <p>Los campos sin dato se pueden dejar vacíos: el modelo los completa con un valor típico y la app avisa cuáles fueron.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-n">3</span>
+          <h3>Probabilidad y riesgo</h3>
+          <p>Riesgo alto o bajo según el umbral del modelo, con una alerta de zona de incertidumbre cuando el resultado está cerca del límite.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-n">4</span>
+          <h3>Qué influyó</h3>
+          <p>Las variables que más subieron y más bajaron el riesgo de ese paciente, para que la recomendación nunca sea una caja negra.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section class="section section-alt" id="resultados">
+    <div class="container results-grid">
+      <div class="reveal">
+        <p class="eyebrow">Resultados</p>
+        <h2>Las mismas cirugías detectadas, con muchas menos falsas alarmas.</h2>
+        <p class="section-lead">
+          Para detectar 9 de cada 10 pacientes que terminan operados, el score de Alvarado marca como riesgo
+          alto a 225 chicos que no lo necesitaban. El Modelo B, a 73.
+        </p>
+        <p class="big-number"><b>68%</b> menos falsas alarmas que el score de Alvarado.</p>
+      </div>
+      <div class="chart reveal" role="img" aria-label="Falsas alarmas para detectar el 90% de las cirugías: Alvarado 225, Modelo A 173, Modelo B 73">
+        <p class="chart-title">Falsas alarmas para detectar el 90% de las cirugías</p>
+        <div class="bar-row">
+          <span class="bar-label">Score de Alvarado</span>
+          <div class="bar-track"><span class="bar neutral" style="--w:100%"></span></div>
+          <span class="bar-value">225</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Modelo A · sin ecografía</span>
+          <div class="bar-track"><span class="bar teal" style="--w:76.9%"></span></div>
+          <span class="bar-value">173</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Modelo B · con ecografía</span>
+          <div class="bar-track"><span class="bar teal" style="--w:32.4%"></span></div>
+          <span class="bar-value">73</span>
+        </div>
+        <p class="chart-note">Sobre los 584 pacientes de entrenamiento que tienen el score de Alvarado calculado.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section class="section" id="nosotros">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Nosotros</p>
+        <h2>El equipo detrás de APPendice.</h2>
+      </div>
+      <div class="team">
+        <article class="member reveal">
+          <span class="avatar" aria-hidden="true">LR</span>
+          <h3>Luciana Renieri</h3>
+          <p>APPendice</p>
+          <a href="mailto:lucianarenieri@appendice.com">lucianarenieri@appendice.com</a>
+        </article>
+        <article class="member reveal">
+          <span class="avatar" aria-hidden="true">LA</span>
+          <h3>Lucas Abella</h3>
+          <p>APPendice</p>
+          <a href="mailto:lucasabella@appendice.com">lucasabella@appendice.com</a>
+        </article>
+        <article class="member reveal">
+          <span class="avatar" aria-hidden="true">DC</span>
+          <h3>Delfina Cohen</h3>
+          <p>APPendice</p>
+          <a href="mailto:delfinacohen@appendice.com">delfinacohen@appendice.com</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <a href="#inicio" class="brand">
+      <img src="assets/logo.svg" alt="" width="34" height="34">
+      <span>APP<b>endice</b></span>
+    </a>
+    <p>
+      <b>Herramienta de apoyo a la decisión clínica.</b> No constituye un diagnóstico ni una indicación quirúrgica:
+      la decisión final es siempre del equipo médico. Prototipo académico, no validado para uso clínico real.
+    </p>
+    <p class="footer-src">
+      Datos: Regensburg Pediatric Appendicitis Dataset (Zenodo, record 7669442).
+    </p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
