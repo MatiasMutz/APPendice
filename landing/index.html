@@ -94,8 +94,8 @@
   <!-- FRANJA DE MÉTRICAS -->
   <div class="strip" aria-label="Resultados destacados">
     <div class="strip-inner">
-      <div><b>91 de cada 100</b><span>cirugías detectadas · modelo B</span></div>
-      <div><b>87 de cada 100</b><span>sin ecografía · modelo A</span></div>
+      <div><b>88 de cada 100</b><span>cirugías detectadas · modelo B</span></div>
+      <div><b>85 de cada 100</b><span>sin ecografía · modelo A</span></div>
       <div><b>68% menos</b><span>falsas alarmas que el score de Alvarado</span></div>
       <div><b>780</b><span>pacientes pediátricos en el estudio</span></div>
     </div>
@@ -159,15 +159,15 @@
             análisis de sangre y orina. <b>25 variables.</b>
           </p>
           <ul class="model-stats">
-            <li><b>87 <small>de cada 100</small></b><span>pacientes que terminan operados quedan marcados como riesgo alto</span></li>
-            <li><b>72 <small>de cada 100</small></b><span>pacientes que no se operan quedan como riesgo bajo</span></li>
-            <li><b>90 <small>de cada 100</small></b><span>marcados como riesgo bajo efectivamente no se operaron</span></li>
+            <li><b>85 <small>de cada 100</small></b><span>pacientes que terminan operados quedan marcados como riesgo alto</span></li>
+            <li><b>71 <small>de cada 100</small></b><span>pacientes que no se operan quedan como riesgo bajo</span></li>
+            <li><b>89 <small>de cada 100</small></b><span>marcados como riesgo bajo efectivamente no se operaron</span></li>
           </ul>
           <p class="model-note">Lo que más pesa: la defensa abdominal / peritonitis, la PCR y los leucocitos.</p>
           <dl class="model-tech">
             <div><dt>Algoritmo</dt><dd>Regresión logística (L1)</dd></div>
             <div><dt>Umbral</dt><dd>26%</dd></div>
-            <div><dt>AUC</dt><dd>0.876</dd></div>
+            <div><dt>AUC</dt><dd>0.880</dd></div>
           </dl>
         </article>
 
@@ -182,21 +182,22 @@
             periapendicular, pared alterada, apendicolito, perforación y más. <b>41 variables.</b>
           </p>
           <ul class="model-stats">
-            <li><b>91 <small>de cada 100</small></b><span>pacientes que terminan operados quedan marcados como riesgo alto</span></li>
-            <li><b>78 <small>de cada 100</small></b><span>pacientes que no se operan quedan como riesgo bajo</span></li>
-            <li><b>94 <small>de cada 100</small></b><span>marcados como riesgo bajo efectivamente no se operaron</span></li>
+            <li><b>88 <small>de cada 100</small></b><span>pacientes que terminan operados quedan marcados como riesgo alto</span></li>
+            <li><b>75 <small>de cada 100</small></b><span>pacientes que no se operan quedan como riesgo bajo</span></li>
+            <li><b>91 <small>de cada 100</small></b><span>marcados como riesgo bajo efectivamente no se operaron</span></li>
           </ul>
           <p class="model-note">Suman con mucho peso el diámetro del apéndice y los hallazgos ecográficos; la enteritis baja el riesgo, porque sugiere otra causa para el dolor.</p>
           <dl class="model-tech">
             <div><dt>Algoritmo</dt><dd>Regresión logística (L2)</dd></div>
             <div><dt>Umbral</dt><dd>22%</dd></div>
-            <div><dt>AUC</dt><dd>0.932</dd></div>
+            <div><dt>AUC</dt><dd>0.905</dd></div>
           </dl>
         </article>
       </div>
       <p class="fineprint reveal">
-        Métricas de validación cruzada (5 folds estratificados) sobre los 624 pacientes de entrenamiento.
-        Los umbrales se eligieron priorizando no dejar pasar cirugías.
+        Resultados en el conjunto de test: 156 pacientes que los modelos nunca vieron durante el entrenamiento
+        (59 operados y 97 no operados). Los umbrales se fijaron antes, con los datos de entrenamiento, priorizando
+        no dejar pasar cirugías.
       </p>
     </div>
   </section>
