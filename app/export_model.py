@@ -187,31 +187,32 @@ def _ui_representable(row: pd.Series, feats: list) -> bool:
     return True
 
 
-def pick_example_cases(X_train: pd.DataFrame, y_train: pd.Series, pipe_b, thr_b: float) -> list:
-    """3 casos de TRAIN (nunca del test) para el modelo B: alto, bajo y cerca del umbral.
+def pick_example_cases(X_train: pd.DataFrame, y_train: pd.Series, pipe, thr: float, model: str) -> list:
+    """3 casos de TRAIN (nunca del test) para el modelo indicado: alto, bajo y cerca del umbral.
 
     Se eligen entre pacientes con pocos datos faltantes en la parte clínica/laboratorio y cuyos valores
     se pueden cargar con las opciones del formulario."""
-    feats = SCENARIO_B_FINAL
-    Xb = X_train[feats]
-    proba = pd.Series(pipe_b.predict_proba(Xb)[:, 1], index=Xb.index)
+    feats = MODEL_SPECS[model]["features"]
+    Xm = X_train[feats]
+    proba = pd.Series(pipe.predict_proba(Xm)[:, 1], index=Xm.index)
     clinical = [c for c in SCENARIO_A_FINAL]
-    n_missing = Xb[clinical].isna().sum(axis=1)
-    ok = Xb.apply(lambda r: _ui_representable(r, feats), axis=1) & (n_missing <= 1) \
-        & Xb["Appendix_on_US"].notna() & Xb["Age"].between(4, 16)
+    n_missing = Xm[clinical].isna().sum(axis=1)
+    ok = Xm.apply(lambda r: _ui_representable(r, feats), axis=1) & (n_missing <= 1) & Xm["Age"].between(4, 16)
+    if model == "B":
+        ok &= Xm["Appendix_on_US"].notna()
     cand = proba[ok]
 
     choices = [
         ("alto", "Probabilidad claramente alta", cand[cand >= 0.85].sort_values().index),
         ("bajo", "Probabilidad claramente baja", cand[cand <= 0.05].sort_values(ascending=False).index),
-        ("umbral", "Cerca del umbral", (cand - thr_b).abs().sort_values().index),
+        ("umbral", "Cerca del umbral", (cand - thr).abs().sort_values().index),
     ]
     cases = []
     for key, title, idx in choices:
         if len(idx) == 0:
-            raise NotebookMismatch(f"No se encontró un caso de ejemplo '{key}' en train")
+            raise NotebookMismatch(f"No se encontró un caso de ejemplo '{key}' del modelo {model} en train")
         i = idx[len(idx) // 2] if key != "umbral" else idx[0]
-        row = Xb.loc[i]
+        row = Xm.loc[i]
         values = {}
         for var in feats:
             v = row[var]
@@ -223,11 +224,12 @@ def pick_example_cases(X_train: pd.DataFrame, y_train: pd.Series, pipe_b, thr_b:
                 v = float(v)
             values[var] = v
         cases.append({
-            "key": key,
+            "key": f"{model}_{key}",
+            "model": model,
             "title": title,
             "train_index": int(i),
             "raw_values": values,
-            "probability_B": float(proba[i]),
+            "probability": float(proba[i]),
             "surgery": int(y_train[i]),
         })
     return cases
@@ -264,10 +266,12 @@ def main() -> int:
     ranges = {c: {"p01": float(X_train[c].quantile(0.01)), "p99": float(X_train[c].quantile(0.99)),
                   "median": float(X_train[c].median())} for c in numeric}
 
-    cases = pick_example_cases(X_train, y_train, models["B"], THRESHOLDS["B"])
+    cases = [c for name in ("A", "B")
+             for c in pick_example_cases(X_train, y_train, models[name], THRESHOLDS[name], name)]
     print("\nCasos de ejemplo (de train):")
     for c in cases:
-        print(f"  - {c['title']}: índice {c['train_index']}, probabilidad modelo B = {c['probability_B']:.3f}")
+        print(f"  - Modelo {c['model']} · {c['title']}: índice {c['train_index']}, "
+              f"probabilidad = {c['probability']:.3f}")
 
     bundle = {
         "models": {

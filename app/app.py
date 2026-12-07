@@ -44,7 +44,7 @@ DISCLAIMER = (
 CSS = f"""
 <style>
 [data-testid="stHeader"] {{ display: none; }}
-.block-container {{ padding-top: 5.6rem; padding-bottom: 3rem; max-width: 1480px; }}
+.block-container {{ padding-top: 5.6rem; padding-bottom: 3rem; max-width: 100%; }}
 .disclaimer-banner {{
   position: fixed; top: 0; left: 0; right: 0; z-index: 999990;
   background: #FFF7E8; border-bottom: 1px solid #F0D9A8; color: #5A4208;
@@ -115,14 +115,17 @@ def _icon(kind: str) -> str:
 
 
 HEADER_SVG = f"""
-<svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Estetoscopio">
+<svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Intestino grueso con el apéndice resaltado">
   <circle cx="32" cy="32" r="31" fill="#E3F1F2"/>
-  <path d="M21 15v11a9 9 0 0 0 18 0V15" fill="none" stroke="{PRIMARY}" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="21" cy="14" r="2.2" fill="{PRIMARY}"/><circle cx="39" cy="14" r="2.2" fill="{PRIMARY}"/>
-  <path d="M30 35v5a10 10 0 0 0 20 0v-4" fill="none" stroke="{PRIMARY}" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="50" cy="32" r="4.6" fill="#fff" stroke="{PRIMARY}" stroke-width="3"/>
-  <path d="M46.5 46.2c-1.6-1.5-4.4-1.1-5.1 1.1-.6 1.9.9 3.6 5.1 6.2 4.2-2.6 5.7-4.3 5.1-6.2-.7-2.2-3.5-2.6-5.1-1.1z"
-        fill="{RISK_HIGH}" opacity=".85" transform="translate(-30 -2)"/>
+  <g transform="translate(5 -3)">
+    <path d="M21 43V22a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v19c0 4-2.5 7-7 8" fill="none" stroke="{PRIMARY}"
+          stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="21.5" cy="43.5" r="4.6" fill="{PRIMARY}"/>
+    <path d="M20 47.5c-.2 3.6-1.6 6.2-4.4 7-1.9.5-3-.5-2.7-1.9" fill="none" stroke="{RISK_HIGH}"
+          stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M11.5 48.5l-2-1.2M11 53H8.6M14.5 45.2l-1-1.8" stroke="{RISK_HIGH}" stroke-width="1.7"
+          stroke-linecap="round"/>
+  </g>
 </svg>
 """
 
@@ -163,11 +166,12 @@ def clear_form():
 
 
 def load_case(case: dict):
+    clear_form()
     for var, raw in case["raw_values"].items():
         st.session_state[key_of(var)] = P.raw_to_form(var, raw)
-    st.session_state["eco"] = "Sí"     # los casos de ejemplo son para el modelo B
+    st.session_state["eco"] = "Sí" if case["model"] == "B" else "No"
     st.session_state["result"] = None
-    st.session_state["loaded_case"] = case["title"]
+    st.session_state["loaded_case"] = f"{P.MODEL_NAMES[case['model']]} · {case['title']}"
 
 
 def current_form_values() -> dict:
@@ -521,10 +525,12 @@ def tab_patient(bundle, card):
             b1, b2, _ = st.columns([1.25, 1, 0.6])
             with b1:
                 with st.popover("Cargar caso de ejemplo", icon=":material/person_search:", use_container_width=True):
-                    st.caption("Pacientes reales del conjunto de entrenamiento (modelo B).")
-                    for case in bundle["example_cases"]:
-                        st.button(case["title"], key=f"case_{case['key']}", on_click=load_case, args=(case,),
-                                  use_container_width=True)
+                    st.caption("Pacientes reales del conjunto de entrenamiento.")
+                    for m in ("A", "B"):
+                        st.markdown(f"**{P.MODEL_NAMES[m]}**")
+                        for case in [c for c in bundle["example_cases"] if c["model"] == m]:
+                            st.button(case["title"], key=f"case_{case['key']}", on_click=load_case,
+                                      args=(case,), use_container_width=True)
             with b2:
                 st.button("Limpiar formulario", icon=":material/restart_alt:", on_click=clear_form,
                           use_container_width=True)

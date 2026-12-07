@@ -46,7 +46,8 @@ def test_bundle_loads(bundle):
     assert len(bundle["features"]["A"]) == 25 and len(bundle["features"]["B"]) == 41
     for m in ("A", "B"):
         assert hasattr(bundle["models"][m]["pipeline"], "predict_proba")
-    assert len(bundle["example_cases"]) == 3
+    for m in ("A", "B"):
+        assert len([c for c in bundle["example_cases"] if c["model"] == m]) == 3
 
 
 # 2. Todo en NaN funciona y devuelve una probabilidad válida

@@ -95,10 +95,10 @@ FIELDS_LIST = [
     Field("Weight", "Peso (kg)", "Peso", _S[0], "number", "Peso del paciente.", "kg",
           min_value=0.0, max_value=200.0, step=0.5, fmt="%.1f"),
     # --- Síntomas ---
-    Field("Migratory_Pain", "Dolor migratorio (inicio periumbilical y migración a fosa ilíaca derecha)",
+    Field("Migratory_Pain", "Dolor migratorio (inicio en epigastrio y migración a fosa ilíaca derecha)",
           "Dolor migratorio", _S[1], "choice",
-          "Dolor abdominal que suele comenzar en epigastrio o región periumbilical y migra al cuadrante "
-          "inferior derecho.", options=SI_NO),
+          "Dolor abdominal que suele comenzar en el epigastrio y migrar al cuadrante inferior derecho.",
+          options=SI_NO),
     Field("Lower_Right_Abd_Pain", "Dolor en fosa ilíaca derecha", "Dolor en FID", _S[1], "choice",
           "Dolor en fosa ilíaca derecha detectado a la palpación.", options=SI_NO),
     Field("Nausea", "Náuseas o vómitos", "Náuseas/vómitos", _S[1], "choice",
@@ -135,7 +135,7 @@ FIELDS_LIST = [
           "Porcentaje de neutrófilos: glóbulos blancos maduros de la serie granulocítica.", "%",
           min_value=0.0, max_value=100.0, step=0.1, fmt="%.1f"),
     Field("Neutrophilia", "Neutrofilia", "Neutrofilia", _S[3], "choice",
-          "Leucocitosis neutrofílica relativa (neutrófilos ≥ 75%), frecuente en infecciones bacterianas.",
+          "Leucocitosis neutrofílica relativa, a menudo como resultado de una infección bacteriana.",
           options=SI_NO),
     Field("RBC_Count", "Glóbulos rojos (×10⁶/µL)", "Glóbulos rojos", _S[3], "number",
           "Número de eritrocitos por unidad de volumen de sangre.", "×10⁶/µL",
@@ -154,7 +154,7 @@ FIELDS_LIST = [
           min_value=0.0, max_value=1000.0, step=1.0, fmt="%.0f"),
     # --- Laboratorio: orina ---
     Field("Ketones_in_Urine", "Cetonas en orina", "Cetonas en orina", _S[4], "choice",
-          "Presencia de cuerpos cetónicos en orina, por ejemplo por ayuno o anorexia.", options=URINE_OPTS),
+          "Presencia de cuerpos cetónicos en orina, por ejemplo en caso de anorexia.", options=URINE_OPTS),
     Field("RBC_in_Urine", "Glóbulos rojos en orina", "Glóbulos rojos en orina", _S[4], "choice",
           "Sangre en orina. Referencia: negativo < 5 eritrocitos/µL; + ≈ 5–10/µL; ++ ≈ 25/µL; +++ ≈ 50/µL.",
           options=URINE_OPTS),
