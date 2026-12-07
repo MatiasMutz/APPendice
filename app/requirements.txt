@@ -1,0 +1,10 @@
+# La versión de scikit-learn tiene que ser la MISMA al exportar el modelo (export_model.py) y al usar la app.
+scikit-learn==1.9.1
+pandas==3.0.5
+numpy==2.5.3
+joblib>=1.4
+openpyxl>=3.1
+requests>=2.31
+streamlit==1.68.0
+plotly==7.2.0
+pytest>=8

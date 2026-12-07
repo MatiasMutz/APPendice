@@ -1,0 +1,41 @@
+{
+  "_instrucciones": "Métricas que muestra la app. Editar estos números cuando se haga la evaluación final en test (y cambiar 'origen_metricas').",
+  "origen_metricas": {
+    "tipo": "validacion_train_fuera_del_fold",
+    "descripcion": "Validación en train con predicciones fuera del fold (5 folds estratificados). Todavía no son métricas del conjunto de test.",
+    "n_pacientes_train": 624,
+    "es_test": false
+  },
+  "modelos": {
+    "A": {
+      "nombre": "Modelo A · sin ecografía",
+      "descripcion": "Datos demográficos, anamnesis, examen físico y laboratorio. 25 variables.",
+      "n_variables": 25,
+      "auc": 0.876,
+      "umbral": 0.26,
+      "sensibilidad": 0.866,
+      "especificidad": 0.720,
+      "vpn": 0.897
+    },
+    "B": {
+      "nombre": "Modelo B · con ecografía",
+      "descripcion": "Modelo A más los hallazgos del informe ecográfico. 41 variables.",
+      "n_variables": 41,
+      "auc": 0.932,
+      "umbral": 0.22,
+      "sensibilidad": 0.912,
+      "especificidad": 0.777,
+      "vpn": 0.935
+    }
+  },
+  "comparacion_alvarado": {
+    "descripcion": "Falsas alarmas de cada método para alcanzar la misma sensibilidad (90%), sobre los pacientes de train que tienen el score de Alvarado calculado.",
+    "sensibilidad_objetivo": 0.90,
+    "n_pacientes": 584,
+    "falsas_alarmas": {
+      "Score de Alvarado (corte ≥ 5)": 225,
+      "Modelo A · sin ecografía": 173,
+      "Modelo B · con ecografía": 73
+    }
+  }
+}

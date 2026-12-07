@@ -1,0 +1,17 @@
+[theme]
+base = "light"
+primaryColor = "#0F7C86"
+backgroundColor = "#F6F8FA"
+secondaryBackgroundColor = "#EAF2F3"
+textColor = "#1E2A35"
+borderColor = "#DCE4E8"
+baseRadius = "0.75rem"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[browser]
+gatherUsageStats = false
